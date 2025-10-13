@@ -1,0 +1,43 @@
+# config/deploy.staging.yml
+
+# Name of your application
+service: myapp
+
+# Docker image to deploy (from GHCR)
+image: azim-koshoiev/myapp
+
+# Deploy to these servers
+servers:
+  web:
+    - 159.223.64.74
+
+# Enable SSL (optional for staging)
+#proxy:
+#  ssl: false
+#  host: staging.example.com
+
+# Credentials for your registry (GHCR)
+registry:
+  server: ghcr.io
+  username: azim-koshoiev
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+builder:
+  arch: amd64
+
+# Inject ENV variables
+env:
+  secret:
+    # Rails master key for credentials
+    - RAILS_MASTER_KEY
+    - KAMAL_REGISTRY_PASSWORD
+    # Optional for SQLite, but good practice
+    - SECRET_KEY_BASE
+  clear:
+    RAILS_ENV: production
+
+#volumes:
+#  - "my_blog_app_storage:/rails/storage"
+
+#asset_path: /rails/public/assets
